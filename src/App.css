@@ -873,14 +873,14 @@
 .santa-hat {
   position: absolute;
   z-index: 1;
-  top: -15.5%;
-  left: 6%;
+  top: -15.25%;
+  left: 6.5%;
 
   width: 44%;
   height: auto;
 
   transform:
-    rotate(-8deg);
+    rotate(-3deg);
 
   pointer-events: none;
 
