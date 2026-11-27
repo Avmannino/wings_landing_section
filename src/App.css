@@ -792,6 +792,8 @@
 ========================================================= */
 
 .main-logo-wrap {
+  position: relative;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -857,6 +859,34 @@
     )
     drop-shadow(
       0 12px 22px
+        rgba(
+          0,
+          8,
+          20,
+          0.35
+        )
+    );
+}
+
+/* Santa hat perched on the logo's top-left ring. Sized and placed in % of
+   the (square) logo wrap so it tracks every breakpoint's logo size. */
+.santa-hat {
+  position: absolute;
+  z-index: 1;
+  top: -16%;
+  left: 5%;
+
+  width: 44%;
+  height: auto;
+
+  transform:
+    rotate(-18deg);
+
+  pointer-events: none;
+
+  filter:
+    drop-shadow(
+      0 3px 5px
         rgba(
           0,
           8,

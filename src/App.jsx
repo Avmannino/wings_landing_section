@@ -506,6 +506,13 @@ function App() {
                   </div>
                 }
               />
+
+              <AssetImage
+                src="assets/santa-hat.png"
+                webpSrc="assets/santa-hat.webp"
+                className="santa-hat"
+                decoding="async"
+              />
             </div>
 
             <h1 className="main-tagline">
