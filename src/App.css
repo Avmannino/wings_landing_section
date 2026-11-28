@@ -2679,6 +2679,8 @@
 
   /* relative to the heading, so it scales with every breakpoint */
   font-size: 0.72em;
+
+  margin-top: 0.35em;
 }
 
 /* matches the Learn to Skate button (.promo-button-blue) */
