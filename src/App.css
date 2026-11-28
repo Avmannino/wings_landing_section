@@ -2685,6 +2685,8 @@
    cut), so thicken the strokes slightly to match. */
 .promo-heading-waahl-main {
   -webkit-text-stroke: 0.035em currentColor;
+
+  line-height: 1.45;
 }
 
 .promo-heading-ice {
