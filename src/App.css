@@ -2675,6 +2675,11 @@
   color: #d60036;
 }
 
+/* "Wings Arena" sits a step smaller than "Adult Hockey League" */
+.promo-heading-waahl-lead {
+  font-size: 0.85em;
+}
+
 .promo-heading-ice {
   color: #a5e3ff;
 

@@ -337,7 +337,7 @@ function PromotionalCard() {
 
           <div className="promo-program promo-program-alt">
             <div className="promo-heading">
-              <span className="promo-heading-waahl">
+              <span className="promo-heading-waahl promo-heading-waahl-lead">
                 WINGS ARENA
               </span>
 
