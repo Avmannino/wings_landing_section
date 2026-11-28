@@ -345,8 +345,8 @@ function PromotionalCard() {
                 ADULT HOCKEY LEAGUE
               </span>
 
-              <span className="promo-heading-waahl">
-                (WINTER SEASON)
+              <span className="promo-heading-ice">
+                WINTER SEASON
               </span>
             </div>
 
