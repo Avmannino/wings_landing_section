@@ -338,11 +338,15 @@ function PromotionalCard() {
           <div className="promo-program promo-program-alt">
             <div className="promo-heading">
               <span className="promo-heading-red">
-                WINGS ARENA ADULT
+                WINGS ARENA
               </span>
 
               <span className="promo-heading-blue">
-                HOCKEY LEAGUE (WAAHL)
+                ADULT HOCKEY LEAGUE
+              </span>
+
+              <span className="promo-heading-red">
+                (WAAHL)
               </span>
             </div>
 
