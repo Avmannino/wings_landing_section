@@ -3921,7 +3921,11 @@
      Play / Skate heading, with each line scaled to fit its half of the
      card on one line. */
   .promo-program-alt .promo-heading {
-    line-height: 1.55;
+    /* shifted up visually only, so the Registration button stays put */
+    position: relative;
+    top: -0.6em;
+
+    line-height: 1.7;
   }
 
   .promo-heading-waahl-lead {
@@ -3946,7 +3950,17 @@
   .promo-heading-ice {
     margin-top: 0.4em;
 
-    font-size: 0.62em;
+    font-size: 0.8em;
+
+    /* nudge the text toward the button (visual only; layout unchanged) */
+    position: relative;
+    top: 0.18em;
+  }
+
+  /* ...but keep the divider above it where it was */
+  .promo-heading-ice::before {
+    position: relative;
+    top: -0.18em;
   }
 
   .promo-button {
