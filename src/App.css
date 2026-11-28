@@ -2676,6 +2676,9 @@
 
 .promo-heading-ice {
   color: #a5e3ff;
+
+  /* relative to the heading, so it scales with every breakpoint */
+  font-size: 0.72em;
 }
 
 /* matches the Learn to Skate button (.promo-button-blue) */
