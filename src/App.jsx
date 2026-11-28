@@ -346,7 +346,7 @@ function PromotionalCard() {
               </span>
 
               <span className="promo-heading-waahl">
-                (WAAHL)
+                (WINTER SEASON)
               </span>
             </div>
 
