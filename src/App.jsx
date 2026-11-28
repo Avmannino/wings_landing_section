@@ -119,45 +119,34 @@ function AssetImage({
   );
 }
 
-function PumpkinIcon({
-  flip = false,
-}) {
+// Six-armed snowflake for the promo topbar: one arm (a spoke plus a
+// V-shaped branch) drawn once and rotated around the centre.
+const SNOWFLAKE_ARMS = [0, 60, 120, 180, 240, 300];
+
+function SnowflakeIcon() {
   return (
     <svg
-      className={`promo-icon ${
-        flip ? "promo-icon-flip" : ""
-      }`}
+      className="promo-icon"
       viewBox="0 0 24 24"
       aria-hidden="true"
     >
-      <path
-        d="M12 6c.7-2 2.6-2.6 3.3-1.6.6.9-.3 2.2-1.6 2.8"
+      <g
         fill="none"
-        stroke="#5f7d3a"
-        strokeWidth="1.8"
+        stroke="#a5e3ff"
+        strokeWidth="1.7"
         strokeLinecap="round"
-      />
-      <ellipse
-        cx="8.6"
-        cy="14.5"
-        rx="3.5"
-        ry="5.7"
-        fill="#d9741c"
-      />
-      <ellipse
-        cx="15.4"
-        cy="14.5"
-        rx="3.5"
-        ry="5.7"
-        fill="#d9741c"
-      />
-      <ellipse
-        cx="12"
-        cy="14.7"
-        rx="4.3"
-        ry="6.3"
-        fill="#ef8a22"
-      />
+        strokeLinejoin="round"
+      >
+        {SNOWFLAKE_ARMS.map((angle) => (
+          <g
+            key={angle}
+            transform={`rotate(${angle} 12 12)`}
+          >
+            <path d="M12 12V2.5" />
+            <path d="M9.4 4.6 12 7.2l2.6-2.6" />
+          </g>
+        ))}
+      </g>
     </svg>
   );
 }
@@ -296,7 +285,7 @@ function PromotionalCard() {
     <main className="promo-page">
       <article className="promo-card">
         <div className="promo-topbar">
-          <PumpkinIcon />
+          <SnowflakeIcon />
 
           <span className="promo-topbar-label">
             Winter{" "}
@@ -306,7 +295,7 @@ function PromotionalCard() {
             Open Registrations
           </span>
 
-          <PumpkinIcon flip />
+          <SnowflakeIcon />
         </div>
 
         <div className="promo-content">

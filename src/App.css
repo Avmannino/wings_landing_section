@@ -2270,10 +2270,6 @@
   height: auto;
 }
 
-.promo-icon-flip {
-  transform: scaleX(-1);
-}
-
 .promo-logo {
   display: block;
 
