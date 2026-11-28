@@ -19,7 +19,7 @@ const LEARN_TO_SKATE_URL =
   "https://www.wingsarena.com/learntoskate";
 
 const ADULT_HOCKEY_URL =
-  "https://www.wingsarena.com/adult-hockey-classes";
+  "https://www.wingsarena.com/adulthockey";
 
 const CATCHCORNER_URL =
   "https://www.catchcorner.com/facility-page/embedded/rental/wings-arena";
@@ -338,11 +338,11 @@ function PromotionalCard() {
           <div className="promo-program promo-program-alt">
             <div className="promo-heading">
               <span className="promo-heading-red">
-                ADULT
+                WINGS ARENA ADULT
               </span>
 
               <span className="promo-heading-blue">
-                HOCKEY CLASSES
+                HOCKEY LEAGUE (WAAHL)
               </span>
             </div>
 
