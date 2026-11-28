@@ -3920,6 +3920,10 @@
   /* WAAHL heading, side-by-side layout: same base size as the Learn to
      Play / Skate heading, with each line scaled to fit its half of the
      card on one line. */
+  .promo-program-alt .promo-heading {
+    line-height: 1.55;
+  }
+
   .promo-heading-waahl-lead {
     font-size:
       min(
