@@ -299,7 +299,7 @@ function PromotionalCard() {
           <PumpkinIcon />
 
           <span className="promo-topbar-label">
-            Fall{" "}
+            Winter{" "}
             <span className="promo-topbar-sep">
               |
             </span>{" "}
