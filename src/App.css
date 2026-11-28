@@ -1122,7 +1122,7 @@
   line-height: 1;
 
   letter-spacing:
-    0.16em;
+    0.13em;
 
   text-transform: uppercase;
 
@@ -1275,7 +1275,7 @@
   line-height: 1;
 
   letter-spacing:
-    0.19em;
+    0.16em;
 
   transition:
     transform
@@ -2957,7 +2957,7 @@
       );
 
     letter-spacing:
-      0.16em;
+      0.13em;
   }
 
   .ice-rentals-button,
@@ -4223,7 +4223,7 @@
       );
 
     letter-spacing:
-      0.06em;
+      0.045em;
   }
 
   /* pull the card back up toward the divider */
