@@ -3944,6 +3944,10 @@
         3.3cqi
       );
 
+    /* pull it up toward "Wings Arena" (the 1.7 line-height leaves a
+       big gap between those two lines) */
+    margin-top: -0.3em;
+
     white-space: nowrap;
   }
 
