@@ -4357,6 +4357,17 @@
     line-height: 1.32;
   }
 
+  /* WAAHL lines match Learn to Play / Skate exactly on mobile: same
+     size, no stroke, and free to wrap to fit the half-width column */
+  .promo-heading-waahl-lead,
+  .promo-heading-waahl-main {
+    font-size: 1em;
+
+    -webkit-text-stroke: 0;
+
+    white-space: normal;
+  }
+
   .promo-button {
     min-height: 25px;
   }
