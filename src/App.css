@@ -2680,6 +2680,13 @@
   font-size: 0.85em;
 }
 
+/* The compact WAAHL heading reads lighter than the Learn to Play /
+   Skate heading at the same font-weight (the face has no heavier
+   cut), so thicken the strokes slightly to match. */
+.promo-heading-waahl-main {
+  -webkit-text-stroke: 0.035em currentColor;
+}
+
 .promo-heading-ice {
   color: #a5e3ff;
 

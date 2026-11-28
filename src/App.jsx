@@ -341,7 +341,7 @@ function PromotionalCard() {
                 WINGS ARENA
               </span>
 
-              <span className="promo-heading-waahl">
+              <span className="promo-heading-waahl promo-heading-waahl-main">
                 ADULT HOCKEY LEAGUE
               </span>
 
