@@ -2590,17 +2590,27 @@
     );
 }
 
-/* Adult Hockey Classes section — compact heading, taller button */
-.promo-program-alt
-  .promo-heading {
-  font-size:
-    clamp(
-      13.5px,
-      6.5cqi,
-      19px
-    );
+/* Adult Hockey section — compact heading on desktop only. At <=1100px
+   the programs sit side by side and this heading takes the same base
+   size as Learn to Play / Skate (see the WAAHL rules in that query). */
+@media (
+  min-width: 1101px
+) {
+  .promo-program-alt
+    .promo-heading {
+    font-size:
+      clamp(
+        13.5px,
+        6.5cqi,
+        19px
+      );
 
-  line-height: 1.3;
+    line-height: 1.3;
+  }
+
+  .promo-heading-waahl-main {
+    line-height: 1.45;
+  }
 }
 
 .promo-program-alt
@@ -2685,8 +2695,6 @@
    cut), so thicken the strokes slightly to match. */
 .promo-heading-waahl-main {
   -webkit-text-stroke: 0.035em currentColor;
-
-  line-height: 1.45;
 }
 
 .promo-heading-ice {
@@ -3909,6 +3917,34 @@
       -0.1px;
   }
 
+  /* WAAHL heading, side-by-side layout: same base size as the Learn to
+     Play / Skate heading, with each line scaled to fit its half of the
+     card on one line. */
+  .promo-heading-waahl-lead {
+    font-size:
+      min(
+        0.78em,
+        3cqi
+      );
+  }
+
+  .promo-heading-waahl-main {
+    /* the cqi cap keeps it inside its column on narrow phones */
+    font-size:
+      min(
+        0.86em,
+        3.3cqi
+      );
+
+    white-space: nowrap;
+  }
+
+  .promo-heading-ice {
+    margin-top: 0.4em;
+
+    font-size: 0.62em;
+  }
+
   .promo-button {
     width: 85%;
 
@@ -4266,13 +4302,13 @@
 
     font-size:
       clamp(
-        11px,
-        3.5vw,
-        16px
+        12px,
+        3.8vw,
+        17px
       );
 
     letter-spacing:
-      0.03em;
+      0.06em;
   }
 
   /* pull the card back up toward the divider */
@@ -4394,9 +4430,9 @@
 
     font-size:
       clamp(
-        10.5px,
-        3.15vw,
-        14px
+        11px,
+        3.4vw,
+        15px
       );
   }
 
