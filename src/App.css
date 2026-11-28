@@ -2680,7 +2680,32 @@
   /* relative to the heading, so it scales with every breakpoint */
   font-size: 0.72em;
 
-  margin-top: 0.7em;
+  margin-top: 0.55em;
+}
+
+/* faint rule above Winter Season, ~20% of the text's width */
+.promo-heading-ice::before {
+  content: "";
+
+  display: block;
+
+  width: 20%;
+  height: 1.5px;
+
+  margin:
+    0
+    auto
+    0.5em;
+
+  border-radius: 1px;
+
+  background:
+    rgba(
+      7,
+      52,
+      92,
+      0.3
+    );
 }
 
 /* matches the Learn to Skate button (.promo-button-blue) */
