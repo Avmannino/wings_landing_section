@@ -4267,6 +4267,9 @@
   .cta-row {
     top: 17px;
 
+    /* pulls everything below the buttons up 5px */
+    margin-bottom: -5px;
+
     width:
       min(
         94%,
@@ -4836,6 +4839,8 @@
 }
 
 .event-times strong {
+  color: #e31837;
+
   font-weight: 800;
 
   letter-spacing: 0.03em;
@@ -4922,6 +4927,115 @@
 
   .event-perks {
     flex: 1 1 45%;
+  }
+}
+
+/* phones (narrow card): times in a 2×3 grid, filled top-to-bottom
+   then left-to-right (12/18–12/20 | 12/21–12/23), each time sitting
+   right next to its date, to save three rows. Type scales with the
+   card so "TUES 12/22  1:30–3:30PM" always fits half its width. */
+@media (
+  max-width: 767px
+) {
+  @container promo (
+    max-width: 379.98px
+  ) {
+    .event-times {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows:
+        repeat(
+          3,
+          auto
+        );
+      grid-template-columns:
+        repeat(
+          2,
+          minmax(
+            0,
+            1fr
+          )
+        );
+    }
+
+    .event-times li {
+      justify-content: center;
+      gap: 0.4em;
+
+      padding: 0.45em 0.15em;
+
+      font-size:
+        clamp(
+          8.5px,
+          3.05cqi,
+          12px
+        );
+    }
+
+    .event-times strong {
+      letter-spacing: 0.01em;
+    }
+
+    /* dashed grid lines: between rows, and down the middle */
+    .event-times li + li {
+      border-top: 0;
+    }
+
+    /* every cell except the top of each column */
+    .event-times li:not(:nth-child(3n + 1)) {
+      border-top:
+        1px dashed
+        rgba(
+          7,
+          52,
+          92,
+          0.16
+        );
+    }
+
+    /* perks as a 2×2; longer ones wrap, so the bullet pins to the
+       first line instead of centring on the block */
+    .event-perks {
+      grid-template-columns:
+        repeat(
+          2,
+          minmax(
+            0,
+            1fr
+          )
+        );
+      gap: 0.6em 0.9em;
+
+      /* sized with the card so "FREE GOFER ICE CREAM" fits one line */
+      font-size:
+        clamp(
+          8px,
+          2.9cqi,
+          11px
+        );
+
+      letter-spacing: 0.02em;
+    }
+
+    .event-perks li {
+      align-items: flex-start;
+    }
+
+    .event-perks li::before {
+      margin-top: 0.35em;
+    }
+
+    /* the left column */
+    .event-times li:nth-child(-n + 3) {
+      border-right:
+        1px dashed
+        rgba(
+          7,
+          52,
+          92,
+          0.16
+        );
+    }
   }
 }
 
