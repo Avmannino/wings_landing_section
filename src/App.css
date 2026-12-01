@@ -4338,6 +4338,10 @@
     white-space: normal;
   }
 
+  .promo-heading-ice {
+    font-size: 0.72em;
+  }
+
   .promo-button {
     min-height: 25px;
   }
@@ -5114,6 +5118,25 @@
       );
 
     width: 76px;
+  }
+}
+
+@media (
+  max-width: 767px
+) {
+  .event-santa {
+    left:
+      calc(
+        96% - 60px
+      );
+
+    width: 60px;
+  }
+
+  /* smaller Santa (~54px tall above the edge) needs less headroom,
+     so the card and everything below ride up toward the buttons */
+  .event-column {
+    margin-top: 72px;
   }
 }
 
