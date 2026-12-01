@@ -4883,6 +4883,15 @@
   gap: 0.6em;
 }
 
+/* larger desktops have the room, so let the bullets breathe */
+@media (
+  min-width: 1400px
+) {
+  .event-perks {
+    gap: 0.85em;
+  }
+}
+
 .event-perks li::before {
   content: "";
 
