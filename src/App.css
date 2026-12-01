@@ -1914,12 +1914,6 @@
 
   /* Entrance motion is desktop-only; see the 1101px+ media query below. */
   animation: none;
-
-  transition:
-    transform
-      220ms ease,
-    box-shadow
-      220ms ease;
 }
 
 /* Soft internal reflection similar to the highlight running across
@@ -1996,78 +1990,45 @@
   }
 }
 
-.promo-card:hover {
-  transform:
-    translateY(
-      clamp(
-        -3px,
-        -1cqi,
-        -2px
-      )
-    );
+/* Hover: a band of light sweeps across the glass, left to right. It
+   sits above the content (below the unroll edge) and the card's
+   overflow + radius clip it. At rest the band waits just off the left
+   edge; on hover it slides past the right edge. No transition on the
+   way back, so un-hovering resets it instantly and out of view. */
+.promo-shine {
+  position: absolute;
+  z-index: 3;
 
-  box-shadow:
-    0
-      clamp(
-        12px,
-        4.5cqi,
-        18px
-      )
-      clamp(
-        26px,
-        10.5cqi,
-        44px
-      )
-      rgba(
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 35%,
+      rgba(255, 255, 255, 0.42) 50%,
+      rgba(255, 255, 255, 0) 65%
+    )
+    no-repeat;
+
+  /* 300% wide so the band clears the card at both end positions */
+  background-size: 300% 100%;
+  background-position: 100% 0;
+}
+
+.promo-card:hover
+  .promo-shine {
+  background-position: 0 0;
+
+  transition:
+    background-position
+      900ms
+      cubic-bezier(
+        0.4,
         0,
-        20,
-        40,
-        0.32
-      ),
-    0
-      clamp(
-        2px,
-        1cqi,
-        4px
-      )
-      clamp(
-        7px,
-        3cqi,
-        11px
-      )
-      rgba(
-        0,
-        24,
-        47,
-        0.18
-      ),
-    inset 0 1px 0
-      rgba(
-        255,
-        255,
-        255,
-        0.84
-      ),
-    inset 1px 0 0
-      rgba(
-        255,
-        255,
-        255,
-        0.18
-      ),
-    inset -1px 0 0
-      rgba(
-        255,
-        255,
-        255,
-        0.09
-      ),
-    inset 0 -1px 0
-      rgba(
-        5,
-        27,
-        49,
-        0.14
+        0.2,
+        1
       );
 }
 
@@ -4524,6 +4485,523 @@
    REDUCED MOTION
 ========================================================= */
 
+/* =========================================================
+   SKATE WITH SANTA CARD
+   Left-hand twin of the promo card: reuses its glass shell
+   (.promo-page / .promo-card) and mirrors the
+   .featured-column position on desktop, breakpoint for
+   breakpoint, so the two cards frame the hero symmetrically.
+========================================================= */
+
+.event-column {
+  position: absolute;
+  z-index: 25;
+
+  top:
+    clamp(
+      160px,
+      14vw,
+      216px
+    );
+
+  left:
+    calc(
+      clamp(
+        20px,
+        5.3vw,
+        106px
+      )
+      - 25px
+    );
+
+  /* ~25% wider than the promo card at every breakpoint */
+  width:
+    clamp(
+      290px,
+      15.5vw,
+      320px
+    );
+}
+
+/* the shared promo-card caps (290px / 330px) would clamp the wider
+   card; the column width alone sizes it */
+.event-card {
+  max-width: none;
+}
+
+@media (
+  min-width: 1800px
+) {
+  .event-column {
+    width: 320px;
+  }
+}
+
+@media (
+  min-width: 1800px
+) and (
+  max-width: 2199px
+) {
+  .event-column {
+    top: 201px;
+  }
+}
+
+@media (
+  min-width: 2200px
+) {
+  .event-column {
+    top:
+      calc(
+        clamp(
+          160px,
+          14vw,
+          216px
+        )
+        + 75px
+      );
+
+    left:
+      calc(
+        clamp(
+          20px,
+          5.3vw,
+          106px
+        )
+        - 175px
+      );
+
+    width: 380px;
+  }
+}
+
+@media (
+  min-width: 1101px
+) and (
+  max-width: 1400px
+) {
+  .event-column {
+    top: 170px;
+
+    width: 290px;
+  }
+}
+
+@media (
+  min-width: 1101px
+) and (
+  max-width: 1650px
+) {
+  /* 32px further out than the mirror, so the wider card keeps
+     clear of the centred column at the low end of this range */
+  .event-column {
+    left:
+      calc(
+        clamp(
+          100px,
+          11.5vw,
+          170px
+        )
+        - 57px
+      );
+  }
+}
+
+@media (
+  min-width: 1101px
+) and (
+  max-width: 1200px
+) {
+  .event-column {
+    left:
+      calc(
+        clamp(
+          28px,
+          4.5vw,
+          56px
+        )
+        + 15px
+      );
+
+    width: 262px;
+  }
+}
+
+@media (
+  min-width: 1101px
+) and (
+  max-width: 2199px
+) {
+  .event-column {
+    transform:
+      translate(-40px, 54px);
+  }
+}
+
+@media (
+  min-width: 1101px
+) and (
+  max-width: 1450px
+) {
+  .event-column {
+    transform:
+      translate(-40px, 74px);
+  }
+}
+
+/* stacked: flows right after the programs card; the tall top
+   margin leaves room for Santa skating along the card's edge */
+@media (
+  max-width: 1100px
+) {
+  .event-column {
+    position: relative;
+
+    order: 6;
+
+    top: auto;
+    left: auto;
+
+    width:
+      min(
+        100%,
+        430px
+      );
+
+    margin:
+      96px
+      auto
+      0;
+  }
+}
+
+.event-content {
+  position: relative;
+  z-index: 1;
+
+  padding:
+    clamp(
+      10px,
+      4.6cqi,
+      16px
+    )
+    clamp(
+      10px,
+      4.6cqi,
+      16px
+    )
+    clamp(
+      10px,
+      4.4cqi,
+      14px
+    );
+
+  color: #07345c;
+
+  text-align: center;
+}
+
+/* same script as the title, a size down — reads like the flyer */
+.event-kicker {
+  margin: 0;
+
+  font-family:
+    "Pacifico",
+    "Brush Script MT",
+    cursive;
+
+  font-size:
+    clamp(
+      11px,
+      5.2cqi,
+      18px
+    );
+
+  font-weight: 400;
+
+  line-height: 1.4;
+}
+
+.event-title {
+  margin:
+    0.05em
+    0
+    0.4em;
+
+  color: #e31837;
+
+  font-family:
+    "Pacifico",
+    "Brush Script MT",
+    cursive;
+
+  font-size:
+    clamp(
+      20px,
+      9.2cqi,
+      34px
+    );
+
+  font-weight: 400;
+
+  line-height: 1.3;
+
+  text-wrap: balance;
+
+  /* thin white outline + soft drop, like the flyer lettering */
+  text-shadow:
+    1px 1px 0 #ffffff,
+    -1px 1px 0 #ffffff,
+    1px -1px 0 #ffffff,
+    -1px -1px 0 #ffffff,
+    0 3px 6px
+      rgba(
+        0,
+        20,
+        40,
+        0.28
+      );
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap:
+    clamp(
+      8px,
+      3.6cqi,
+      12px
+    );
+}
+
+.event-times,
+.event-perks {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.event-times {
+  padding-bottom:
+    clamp(
+      8px,
+      3.6cqi,
+      12px
+    );
+
+  border-bottom:
+    1.5px solid
+    rgba(
+      7,
+      52,
+      92,
+      0.2
+    );
+}
+
+.event-times li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+
+  padding: 0.3em 0.2em;
+
+  font-size:
+    clamp(
+      9.5px,
+      4.3cqi,
+      13.5px
+    );
+
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+.event-times li + li {
+  border-top:
+    1px dashed
+    rgba(
+      7,
+      52,
+      92,
+      0.16
+    );
+}
+
+.event-times strong {
+  font-weight: 800;
+
+  letter-spacing: 0.03em;
+
+  text-transform: uppercase;
+}
+
+/* bullets line up with the left edge of the times above */
+.event-perks {
+  display: grid;
+  gap: 0.45em;
+
+  padding: 0 0.2em;
+
+  text-align: left;
+
+  font-size:
+    clamp(
+      8.5px,
+      3.8cqi,
+      12px
+    );
+
+  font-weight: 800;
+
+  letter-spacing: 0.04em;
+
+  line-height: 1.2;
+
+  text-transform: uppercase;
+}
+
+.event-perks li {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.event-perks li::before {
+  content: "";
+
+  flex: 0 0 auto;
+
+  width: 0.5em;
+  height: 0.5em;
+
+  border-radius: 50%;
+
+  background: #e31837;
+}
+
+/* wide (stacked) card: times and perks side by side */
+@container promo (
+  min-width: 380px
+) {
+  .event-details {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .event-times {
+    flex: 1 1 55%;
+
+    padding:
+      0
+      clamp(
+        10px,
+        3cqi,
+        16px
+      )
+      0
+      0;
+
+    border-bottom: 0;
+    border-right:
+      1.5px solid
+      rgba(
+        7,
+        52,
+        92,
+        0.2
+      );
+  }
+
+  .event-perks {
+    flex: 1 1 45%;
+  }
+}
+
+/* Santa rides a zero-height track pinned to the card's top edge.
+   The source art faces left, so `scale` flips him to skate
+   left → right; `left` glides him in, then he stands still. */
+.event-santa-track {
+  position: absolute;
+  z-index: 2;
+
+  top: 0;
+  right: 0;
+  left: 0;
+
+  height: 0;
+
+  pointer-events: none;
+}
+
+.event-santa {
+  position: absolute;
+
+  /* blades bite a hair into the card's edge */
+  bottom: -2px;
+  left: 66%;
+
+  width: 30%;
+  height: auto;
+
+  scale: -1 1;
+
+  filter:
+    drop-shadow(
+      0 4px 4px
+        rgba(
+          0,
+          8,
+          20,
+          0.35
+        )
+    );
+
+  animation:
+    event-santa-skate-in
+      2.6s
+      cubic-bezier(
+        0.22,
+        1,
+        0.36,
+        1
+      )
+      0.8s
+      backwards;
+}
+
+/* no `to` frame: he glides to his resting `left` above */
+@keyframes event-santa-skate-in {
+  from {
+    left: -40%;
+
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+}
+
+@media (
+  max-width: 1100px
+) {
+  .event-santa {
+    left:
+      calc(
+        96% - 76px
+      );
+
+    width: 76px;
+  }
+}
+
 @media (
   prefers-reduced-motion:
     reduce
@@ -4536,12 +5014,14 @@
 
   .promo-card,
   .promo-card::after,
-  .promo-roll-edge {
+  .promo-roll-edge,
+  .event-santa {
     animation: none;
   }
 
   .promo-card,
   .promo-roll-edge,
+  .promo-shine,
   .store-button,
   .store-button-face,
   .store-wing-left,

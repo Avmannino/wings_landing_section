@@ -34,6 +34,7 @@ const banners = [{ name: "livebarn-banner", width: 1000 }];
 const pngs = [
   { name: "wings-logo", width: 720, palette: false },
   { name: "santa-hat", width: 320, palette: false },
+  { name: "santa", width: 240, palette: false },
   { name: "livebarn", width: 160, palette: true },
   { name: "instagram", width: 160, palette: true },
   { name: "facebook", width: 160, palette: true },

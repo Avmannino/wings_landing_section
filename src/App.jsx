@@ -386,11 +386,99 @@ function PromotionalCard() {
         </div>
 
         <span
+          className="promo-shine"
+          aria-hidden="true"
+        />
+
+        <span
           className="promo-roll-edge"
           aria-hidden="true"
         />
       </article>
     </main>
+  );
+}
+
+const SANTA_SKATE_TIMES = [
+  { day: "Fri 12/18", time: "4:30–6:30pm" },
+  { day: "Sat 12/19", time: "4:30–6:30pm" },
+  { day: "Sun 12/20", time: "3:00–5:00pm" },
+  { day: "Mon 12/21", time: "1:30–3:30pm" },
+  { day: "Tues 12/22", time: "1:30–3:30pm" },
+  { day: "Wed 12/23", time: "1:30–3:30pm" },
+];
+
+const SANTA_SKATE_PERKS = [
+  "Santa on ice",
+  "Free pictures with Santa",
+  "Christmas tree on ice",
+  "Free Gofer ice cream",
+];
+
+// Skate With Santa event card — the left-hand twin of the programs card,
+// sharing its glass shell (and desktop unroll), minus the top bar. Santa skates in along the
+// card's top edge; the motion is pure CSS (see `event-santa` in App.css).
+function SkateWithSantaCard() {
+  return (
+    <aside className="event-column">
+      <div className="promo-page event-page">
+        <article className="promo-card event-card">
+          <div className="event-content">
+            <p className="event-kicker">
+              Celebrate The Season &amp; Come
+            </p>
+
+            <h2 className="event-title">
+              Skate With Santa!
+            </h2>
+
+            <div className="event-details">
+              <ul className="event-times">
+                {SANTA_SKATE_TIMES.map(
+                  ({ day, time }) => (
+                    <li key={day}>
+                      <strong>{day}</strong>
+
+                      <span>{time}</span>
+                    </li>
+                  ),
+                )}
+              </ul>
+
+              <ul className="event-perks">
+                {SANTA_SKATE_PERKS.map(
+                  (perk) => (
+                    <li key={perk}>{perk}</li>
+                  ),
+                )}
+              </ul>
+            </div>
+          </div>
+
+          <span
+            className="promo-shine"
+            aria-hidden="true"
+          />
+
+          <span
+            className="promo-roll-edge"
+            aria-hidden="true"
+          />
+        </article>
+      </div>
+
+      <div
+        className="event-santa-track"
+        aria-hidden="true"
+      >
+        <AssetImage
+          src="assets/santa.png"
+          webpSrc="assets/santa.webp"
+          className="event-santa"
+          decoding="async"
+        />
+      </div>
+    </aside>
   );
 }
 
@@ -588,6 +676,8 @@ function App() {
 
             <PromotionalCard />
           </aside>
+
+          <SkateWithSantaCard />
         </div>
       </section>
     </main>
