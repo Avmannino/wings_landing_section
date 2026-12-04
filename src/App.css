@@ -5068,6 +5068,56 @@
   }
 }
 
+/* small price strip along the bottom of the card */
+.event-prices {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.8em;
+
+  margin:
+    clamp(
+      8px,
+      3.6cqi,
+      12px
+    )
+    0
+    0;
+  padding: 0.8em 0 0;
+
+  border-top:
+    1.5px solid
+    rgba(
+      7,
+      52,
+      92,
+      0.2
+    );
+
+  list-style: none;
+
+  font-size:
+    clamp(
+      7.5px,
+      3cqi,
+      11px
+    );
+
+  font-weight: 600;
+
+  line-height: 1.25;
+
+  white-space: nowrap;
+}
+
+.event-prices strong {
+  display: block;
+
+  color: #e31837;
+
+  font-size: 1.25em;
+  font-weight: 800;
+}
+
 /* Santa rides a zero-height track pinned to the card's top edge.
    The source art faces left, so `scale` flips him to skate
    left → right; `left` glides him in, then he stands still. */

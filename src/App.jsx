@@ -415,6 +415,12 @@ const SANTA_SKATE_PERKS = [
   "Free Gofer ice cream",
 ];
 
+const SANTA_SKATE_PRICES = [
+  { price: "$20", label: "Includes skates!" },
+  { price: "$50", label: "Families of 3+" },
+  { price: "$10", label: "Age 5 & under" },
+];
+
 // Skate With Santa event card — the left-hand twin of the programs card,
 // sharing its glass shell (and desktop unroll), minus the top bar. Santa skates in along the
 // card's top edge; the motion is pure CSS (see `event-santa` in App.css).
@@ -453,6 +459,18 @@ function SkateWithSantaCard() {
                 )}
               </ul>
             </div>
+
+            <ul className="event-prices">
+              {SANTA_SKATE_PRICES.map(
+                ({ price, label }) => (
+                  <li key={label}>
+                    <strong>{price}</strong>
+
+                    <span>{label}</span>
+                  </li>
+                ),
+              )}
+            </ul>
           </div>
 
           <span
