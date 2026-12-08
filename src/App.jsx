@@ -500,49 +500,6 @@ function SkateWithSantaCard() {
   );
 }
 
-// Temporary service notice above the hero — delete this component (and
-// its use in <App />) once card payments are back.
-function NoticeBanner() {
-  return (
-    <div
-      className="notice-banner"
-      role="status"
-    >
-      <svg
-        className="notice-banner-icon"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          d="M12 3 2 20h20L12 3Z"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M12 10v4.5"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <circle
-          cx="12"
-          cy="17.25"
-          r="1.15"
-          fill="currentColor"
-        />
-      </svg>
-
-      <p>
-        Due to a building-wide internet outage, we are only
-        accepting <strong>cash payments</strong> at this time.
-        We apologize for any inconvenience.
-      </p>
-    </div>
-  );
-}
-
 function App() {
   const [
     activeBackground,
@@ -608,8 +565,6 @@ function App() {
 
   return (
     <main className="landing-page">
-      <NoticeBanner />
-
       <section className="wings-landing">
         <BackgroundCarousel
           activeBackground={
