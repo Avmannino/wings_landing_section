@@ -412,7 +412,7 @@ const SANTA_SKATE_PERKS = [
   "Santa on ice",
   "Free pictures with Santa",
   "Christmas tree on ice",
-  "Free Gofer ice cream",
+  "Free ice cream",
 ];
 
 const SANTA_SKATE_PRICES = [
