@@ -191,6 +191,12 @@ function HolidayShinnyModal({
     // remount and shut the modal straight away. Unmounting is enough.
     if (!dialogRef.current.open) {
       dialogRef.current.showModal();
+
+      // After showModal, which focuses the close button: if the panel
+      // were already off screen, that focus could scroll the page to it.
+      panelRef.current.classList.add(
+        "shinny-modal-enter",
+      );
     }
 
     const reposition = async () => {
