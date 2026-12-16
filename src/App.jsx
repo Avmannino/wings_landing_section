@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
 import "./App.css";
+import HolidayShinnyModal from "./HolidayShinnyModal.jsx";
+import { measureVisibleArea } from "./visibleArea.js";
 
 const backgroundImages = [
   "assets/background-01",
@@ -11,12 +13,6 @@ const backgroundImages = [
 ];
 
 const CAROUSEL_INTERVAL = 4500;
-
-const LEARN_TO_PLAY_URL =
-  "https://www.wingsarena.com/learntoplay";
-
-const LEARN_TO_SKATE_URL =
-  "https://www.wingsarena.com/learntoskate";
 
 const ADULT_HOCKEY_URL =
   "https://www.wingsarena.com/adulthockey";
@@ -278,6 +274,18 @@ function SocialButton({
 }
 
 function PromotionalCard() {
+  const [shinnyModal, setShinnyModal] =
+    useState({ open: false, area: null });
+
+  // Measured before opening, so the modal lands on the part of the page
+  // that's on screen (the Wix iframe can be taller than the window).
+  const openShinnyModal = async () => {
+    const area =
+      await measureVisibleArea();
+
+    setShinnyModal({ open: true, area });
+  };
+
   // The desktop unroll entrance is pure CSS (see `promo-card-unroll` in
   // App.css) so it replays on every refresh, just like the other
   // entrance animations.
@@ -299,38 +307,30 @@ function PromotionalCard() {
         </div>
 
         <div className="promo-content">
-          <div className="promo-program">
+          <div className="promo-program promo-program-shinny">
             <div className="promo-heading">
-              <span className="promo-heading-red">
-                LEARN TO PLAY
+              <span className="promo-heading-shinny">
+                Holiday Shinny
               </span>
 
-              <span className="promo-heading-amp">
-                &amp;
+              <span className="promo-heading-sub">
+                <span>Parent &amp; Child</span>{" "}
+                <span>Pick-Up Hockey</span>
               </span>
 
-              <span className="promo-heading-skate">
-                LEARN TO SKATE
+              <span className="promo-heading-dates">
+                Dec. 21st-23rd
               </span>
             </div>
 
-            <a
-              className="promo-button"
-              href={LEARN_TO_PLAY_URL}
-              target="_top"
-              rel="noopener noreferrer"
-            >
-              Learn to Play
-            </a>
-
-            <a
+            <button
+              type="button"
               className="promo-button promo-button-blue"
-              href={LEARN_TO_SKATE_URL}
-              target="_top"
-              rel="noopener noreferrer"
+              aria-haspopup="dialog"
+              onClick={openShinnyModal}
             >
-              Learn to Skate
-            </a>
+              Learn More
+            </button>
           </div>
 
           <div className="promo-divider" />
@@ -395,6 +395,18 @@ function PromotionalCard() {
           aria-hidden="true"
         />
       </article>
+
+      {shinnyModal.open && (
+        <HolidayShinnyModal
+          initialArea={shinnyModal.area}
+          onClose={() => {
+            setShinnyModal({
+              open: false,
+              area: null,
+            });
+          }}
+        />
+      )}
     </main>
   );
 }
