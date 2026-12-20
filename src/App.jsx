@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 
 import "./App.css";
 import HolidayShinnyModal from "./HolidayShinnyModal.jsx";
+import {
+  SHINNY_DATES,
+  SHINNY_DAYS,
+  SHINNY_GROUPS,
+} from "./shinnySchedule.js";
 import { measureVisibleArea } from "./visibleArea.js";
 
 const backgroundImages = [
@@ -13,9 +18,6 @@ const backgroundImages = [
 ];
 
 const CAROUSEL_INTERVAL = 4500;
-
-const ADULT_HOCKEY_URL =
-  "https://www.wingsarena.com/adulthockey";
 
 const CATCHCORNER_URL =
   "https://www.catchcorner.com/facility-page/embedded/rental/wings-arena";
@@ -273,6 +275,16 @@ function SocialButton({
   );
 }
 
+// "10:45–11:45 AM" → "10:45–11:45am", so three days fit across the card
+function compactTime(time) {
+  return time.replace(
+    / (AM|PM)/g,
+    (_, half) => half.toLowerCase(),
+  );
+}
+
+// Holiday Shinny card: the essentials (groups, times, price), with the
+// full flyer behind Learn More.
 function PromotionalCard() {
   const [shinnyModal, setShinnyModal] =
     useState({ open: false, area: null });
@@ -296,69 +308,81 @@ function PromotionalCard() {
           <SnowflakeIcon />
 
           <span className="promo-topbar-label">
-            Winter{" "}
-            <span className="promo-topbar-sep">
-              |
-            </span>{" "}
-            Open Registrations
+            {SHINNY_DATES}
           </span>
 
           <SnowflakeIcon />
         </div>
 
         <div className="promo-content">
-          <div className="promo-program promo-program-shinny">
-            <div className="promo-heading">
-              <span className="promo-heading-shinny">
-                Holiday Shinny
-              </span>
+          <div className="promo-heading">
+            <span className="promo-heading-shinny">
+              Holiday Shinny
+            </span>
 
-              <span className="promo-heading-sub">
-                <span>Parent &amp; Child</span>{" "}
-                <span>Pick-Up Hockey</span>
-              </span>
-
-              <span className="promo-heading-dates">
-                Dec. 21st-23rd
-              </span>
-            </div>
-
-            <button
-              type="button"
-              className="promo-button promo-button-blue"
-              aria-haspopup="dialog"
-              onClick={openShinnyModal}
-            >
-              Learn More
-            </button>
+            <span className="promo-heading-sub">
+              Parent &amp; Child Pick-Up Hockey
+            </span>
           </div>
 
-          <div className="promo-divider" />
+          <table className="promo-schedule">
+            <thead>
+              <tr>
+                <td />
 
-          <div className="promo-program promo-program-alt">
-            <div className="promo-heading">
-              <span className="promo-heading-waahl promo-heading-waahl-lead">
-                WINGS ARENA
-              </span>
+                {SHINNY_DAYS.map((day) => (
+                  <th
+                    key={day}
+                    scope="col"
+                  >
+                    {day}
+                  </th>
+                ))}
+              </tr>
+            </thead>
 
-              <span className="promo-heading-waahl promo-heading-waahl-main">
-                ADULT HOCKEY LEAGUE
-              </span>
+            <tbody>
+              {SHINNY_GROUPS.map(
+                ({ name, ages, times }) => (
+                  <tr key={name}>
+                    <th scope="row">
+                      {name}{" "}
+                      <span>{ages}</span>
+                    </th>
 
-              <span className="promo-heading-ice">
-                WINTER SEASON
-              </span>
-            </div>
+                    {times.map((time, index) => (
+                      <td key={SHINNY_DAYS[index]}>
+                        {compactTime(time)}
+                      </td>
+                    ))}
+                  </tr>
+                ),
+              )}
+            </tbody>
+          </table>
 
-            <a
-              className="promo-button promo-button-red"
-              href={ADULT_HOCKEY_URL}
-              target="_top"
-              rel="noopener noreferrer"
-            >
-              Registration &amp; Info
-            </a>
-          </div>
+          <ul className="event-prices">
+            <li>
+              <strong>$20</strong>
+
+              <span>Per person, per session</span>
+            </li>
+
+            <li>
+              <strong>Free</strong>
+
+              <span>For goalies</span>
+            </li>
+          </ul>
+
+          <button
+            type="button"
+            className="promo-button promo-button-blue"
+            aria-haspopup="dialog"
+            onClick={openShinnyModal}
+          >
+            Learn More
+          </button>
         </div>
 
         <div className="promo-footer">
@@ -433,7 +457,7 @@ const SANTA_SKATE_PRICES = [
   { price: "$10", label: "Age 5 & under" },
 ];
 
-// Skate With Santa event card — the left-hand twin of the programs card,
+// Skate With Santa event card — the left-hand twin of the Shinny card,
 // sharing its glass shell (and desktop unroll), minus the top bar. Santa skates in along the
 // card's top edge; the motion is pure CSS (see `event-santa` in App.css).
 function SkateWithSantaCard() {

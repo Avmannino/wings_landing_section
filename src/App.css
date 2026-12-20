@@ -1816,16 +1816,16 @@
   background:
     radial-gradient(
       120% 82% at 10% -8%,
-      rgba(255, 255, 255, 0.5) 0%,
-      rgba(255, 255, 255, 0.2) 48%,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.34) 48%,
       rgba(255, 255, 255, 0) 70%
     ),
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.38) 0%,
-      rgba(239, 247, 253, 0.26) 38%,
-      rgba(218, 234, 246, 0.19) 67%,
-      rgba(255, 255, 255, 0.3) 100%
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(239, 247, 253, 0.43) 38%,
+      rgba(218, 234, 246, 0.36) 67%,
+      rgba(255, 255, 255, 0.47) 100%
     );
 
   backdrop-filter:
@@ -2299,18 +2299,6 @@
   white-space: nowrap;
 }
 
-.promo-topbar-sep {
-  color:
-    rgba(
-      255,
-      255,
-      255,
-      0.5
-    );
-
-  font-weight: 300;
-}
-
 /* =========================================================
    PROMO BODY
 ========================================================= */
@@ -2490,102 +2478,6 @@
   }
 }
 
-.promo-program {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.promo-divider {
-  width: 60%;
-  height: 2px;
-
-  margin:
-    clamp(
-      12px,
-      5cqi,
-      16px
-    )
-    auto;
-
-  border-radius: 1px;
-
-  background:
-    rgba(
-      7,
-      52,
-      92,
-      0.28
-    );
-}
-
-.promo-program-alt
-  .promo-button {
-  background: #073b65;
-}
-
-.promo-program-alt
-  .promo-button:focus-visible {
-  outline-color:
-    rgba(
-      7,
-      59,
-      101,
-      0.35
-    );
-}
-
-.promo-program-alt
-  .promo-button-red {
-  background: #d61f3e;
-}
-
-.promo-program-alt
-  .promo-button-red:focus-visible {
-  outline-color:
-    rgba(
-      214,
-      31,
-      62,
-      0.35
-    );
-}
-
-/* Adult Hockey section — compact heading on desktop only. At <=1100px
-   the programs sit side by side and this heading takes the base heading
-   size (see the WAAHL rules in that query). */
-@media (
-  min-width: 1101px
-) {
-  .promo-program-alt
-    .promo-heading {
-    font-size:
-      clamp(
-        13.5px,
-        6.5cqi,
-        19px
-      );
-
-    line-height: 1.3;
-  }
-
-  .promo-heading-waahl-main {
-    line-height: 1.45;
-  }
-}
-
-.promo-program-shinny
-  .promo-button,
-.promo-program-alt
-  .promo-button {
-  min-height:
-    clamp(
-      36px,
-      14cqi,
-      46px
-    );
-}
-
 /* =========================================================
    PROMO HEADINGS
 ========================================================= */
@@ -2640,74 +2532,16 @@
   color: #07345c;
 }
 
-.promo-heading-waahl {
-  color: #d60036;
-}
-
-/* "Wings Arena" sits a step smaller than "Adult Hockey League" */
-.promo-heading-waahl-lead {
-  font-size: 0.85em;
-}
-
-/* The compact WAAHL heading reads light at its size (the face has no
-   heavier cut), so thicken the strokes slightly. */
-.promo-heading-waahl-main {
-  -webkit-text-stroke: 0.035em currentColor;
-}
-
-.promo-heading-ice {
-  color: #a5e3ff;
-
-  /* relative to the heading, so it scales with every breakpoint */
-  font-size: 0.72em;
-
-  margin-top: 0.55em;
-}
-
-/* faint rule above Winter Season, ~40% of the text's width */
-.promo-heading-ice::before {
-  content: "";
-
-  display: block;
-
-  width: 40%;
-  height: 1.5px;
-
-  margin:
-    0
-    auto
-    0.5em;
-
-  border-radius: 1px;
-
-  background:
-    rgba(
-      7,
-      52,
-      92,
-      0.3
-    );
-}
-
-/* Holiday Shinny: each line is sized off the card so it holds one line
-   (on phones the subheader breaks between its two halves). Navy matches
-   the Learn More button (.promo-button-blue). */
+/* Holiday Shinny: each line is sized off the card so it holds one line.
+   Both share the Santa card's script lettering (see .event-title and
+   .event-kicker); navy matches the Learn More button (.promo-button-blue). */
 .promo-heading-shinny {
+  /* ride up toward the top bar, past the content padding */
+  margin-top: -0.2em;
+
   color: #073b65;
 
-  font-size:
-    clamp(
-      18px,
-      8.2cqi,
-      29px
-    );
-
-  line-height: 1.12;
-}
-
-.promo-heading-sub,
-.promo-heading-dates {
-  line-height: 1.2;
+  font-style: normal;
 
   letter-spacing: 0;
 
@@ -2715,35 +2549,147 @@
 }
 
 .promo-heading-sub {
-  margin-top: 0.6em;
+  margin-top: 0.45em;
 
   color: #e31837;
 
-  font-size:
-    clamp(
-      10.5px,
-      4.6cqi,
-      17px
-    );
+  font-style: normal;
+
+  letter-spacing: 0;
+
+  text-transform: none;
 
   white-space: nowrap;
 }
 
-.promo-heading-sub span {
-  display: inline-block;
-}
+/* =========================================================
+   PROMO SCHEDULE — HOLIDAY SHINNY TIMES
+   Type scales with the card so the longest row
+   ("U10 Squirts … 11:00am–Noon") always holds one line.
+========================================================= */
 
-.promo-heading-dates {
-  margin-top: 0.35em;
+.promo-schedule {
+  width: 100%;
 
-  color: #e31837;
+  border-collapse: collapse;
+
+  color: #07345c;
+
+  text-align: center;
 
   font-size:
     clamp(
-      12px,
-      5.6cqi,
-      20px
+      9px,
+      3cqi,
+      13.5px
     );
+
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+.promo-schedule th,
+.promo-schedule td {
+  padding: 0.4em 0;
+
+  font-weight: inherit;
+}
+
+.promo-schedule thead th {
+  font-size: 0.95em;
+  font-weight: 800;
+
+  text-transform: uppercase;
+}
+
+.promo-schedule tbody tr {
+  border-top:
+    1px dashed
+    rgba(
+      7,
+      52,
+      92,
+      0.22
+    );
+}
+
+.promo-schedule tbody th {
+  color: #e31837;
+
+  text-align: left;
+
+  font-size: 0.93em;
+  font-weight: 800;
+}
+
+.promo-schedule tbody th span {
+  display: block;
+
+  margin-top: 0.35em;
+
+  color: #07345c;
+
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* desktop rail (and the smallest phones): too narrow for a name column,
+   so each group's name sits on its own line above its three times */
+@container promo (
+  max-width: 329.98px
+) {
+  .promo-schedule {
+    display: block;
+
+    font-size:
+      clamp(
+        9px,
+        3.7cqi,
+        12px
+      );
+  }
+
+  .promo-schedule thead,
+  .promo-schedule tbody {
+    display: block;
+  }
+
+  .promo-schedule tr {
+    display: grid;
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(
+          0,
+          1fr
+        )
+      );
+  }
+
+  .promo-schedule thead td {
+    display: none;
+  }
+
+  .promo-schedule tbody th {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5em;
+
+    padding-bottom: 0;
+
+    font-size: 1em;
+  }
+
+  /* ages sit beside the name here, not under it */
+  .promo-schedule tbody th span {
+    margin-top: 0;
+  }
 }
 
 /* =========================================================
@@ -2753,13 +2699,20 @@
 .promo-button {
   width: 80%;
 
-  margin: 0 auto;
+  margin:
+    clamp(
+      9px,
+      3.6cqi,
+      12px
+    )
+    auto
+    0;
 
   min-height:
     clamp(
-      31px,
-      12.5cqi,
-      38px
+      36px,
+      14cqi,
+      46px
     );
 
   display: flex;
@@ -3845,163 +3798,6 @@
         12px
       );
   }
-
-  .promo-content {
-    flex-direction: row;
-    align-items: stretch;
-
-    padding:
-      clamp(
-        6px,
-        2cqi,
-        13px
-      );
-  }
-
-  .promo-program {
-    flex: 1 1 0;
-
-    min-width: 0;
-
-    justify-content: center;
-  }
-
-  .promo-divider {
-    width:
-      clamp(
-        1.5px,
-        0.308cqi,
-        2px
-      );
-
-    height: auto;
-
-    align-self: stretch;
-
-    margin:
-      16px
-      clamp(
-        4px,
-        1.231cqi,
-        8px
-      );
-  }
-
-  .promo-heading {
-    margin-bottom:
-      clamp(
-        4px,
-        1.231cqi,
-        8px
-      );
-
-    font-size:
-      clamp(
-        13px,
-        3.692cqi,
-        24px
-      );
-
-    line-height: 1.28;
-
-    letter-spacing:
-      -0.1px;
-  }
-
-  /* WAAHL heading, side-by-side layout: each line scaled to fit its
-     half of the card on one line. */
-  .promo-program-alt .promo-heading {
-    /* shifted up visually only, so the Registration button stays put */
-    position: relative;
-    top: -0.6em;
-
-    line-height: 1.7;
-  }
-
-  .promo-heading-waahl-lead {
-    font-size:
-      min(
-        0.78em,
-        3cqi
-      );
-  }
-
-  .promo-heading-waahl-main {
-    /* the cqi cap keeps it inside its column on narrow phones */
-    font-size:
-      min(
-        0.86em,
-        3.3cqi
-      );
-
-    /* pull it up toward "Wings Arena" (the 1.7 line-height leaves a
-       big gap between those two lines) */
-    margin-top: -0.3em;
-
-    white-space: nowrap;
-  }
-
-  .promo-heading-ice {
-    margin-top: 0.4em;
-
-    font-size: 0.8em;
-
-    /* nudge the text toward the button (visual only; layout unchanged) */
-    position: relative;
-    top: 0.18em;
-  }
-
-  /* ...but keep the divider above it where it was */
-  .promo-heading-ice::before {
-    position: relative;
-    top: -0.18em;
-  }
-
-  .promo-button {
-    width: 85%;
-
-    margin: 0 auto;
-
-    min-height:
-      clamp(
-        26px,
-        6.462cqi,
-        42px
-      );
-
-    padding:
-      clamp(
-        3px,
-        1.231cqi,
-        8px
-      )
-      clamp(
-        4px,
-        1.846cqi,
-        12px
-      );
-
-    border-radius:
-      clamp(
-        3px,
-        0.769cqi,
-        5px
-      );
-
-    font-size:
-      clamp(
-        6px,
-        1.538cqi,
-        10px
-      );
-
-    letter-spacing:
-      clamp(
-        0.3px,
-        0.123cqi,
-        0.8px
-      );
-  }
 }
 
 /* =========================================================
@@ -4015,7 +3811,7 @@
     width:
       min(
         100%,
-        520px
+        430px
       );
 
     /* +29px offsets the divider's `top: 29px` shift so the
@@ -4048,67 +3844,23 @@
     padding: 8px;
   }
 
-  .promo-divider {
-    margin: 12px 6px;
-  }
-
   .promo-heading {
-    margin-bottom: 3px;
-
-    font-size: 15px;
-
-    line-height: 1.12;
-  }
-
-  /* Holiday Shinny beside the Adult League: text at the top, button at
-     the bottom, so the two programs' buttons line up */
-  .promo-program-shinny {
-    justify-content: space-between;
-  }
-
-  .promo-program-shinny .promo-heading {
     margin-bottom: 8px;
   }
 
-  .promo-heading-shinny {
-    font-size:
-      clamp(
-        13px,
-        4.3cqi,
-        21px
-      );
-  }
-
-  .promo-heading-sub {
-    font-size:
-      clamp(
-        10.5px,
-        3.3cqi,
-        12px
-      );
-  }
-
-  .promo-heading-dates {
-    font-size:
-      clamp(
-        11px,
-        3.7cqi,
-        14px
-      );
-  }
-
-  .promo-program-shinny .promo-button,
-  .promo-program-alt .promo-button {
-    min-height: 34px;
-  }
-
   .promo-button {
-    min-height: 21px;
+    width: 60%;
 
-    padding:
-      4px 8px;
+    min-height: 44px;
 
-    font-size: 8px;
+    padding: 4px 8px;
+
+    font-size:
+      clamp(
+        9px,
+        3cqi,
+        11px
+      );
   }
 }
 
@@ -4361,48 +4113,6 @@
         315px
       );
   }
-
-  .promo-heading {
-    font-size: 15px;
-
-    line-height: 1.32;
-  }
-
-  /* WAAHL lines on mobile: full heading size, no stroke, and free to
-     wrap to fit the half-width column */
-  .promo-heading-waahl-lead,
-  .promo-heading-waahl-main {
-    font-size: 1em;
-
-    -webkit-text-stroke: 0;
-
-    white-space: normal;
-  }
-
-  .promo-heading-ice {
-    font-size: 0.72em;
-  }
-
-  /* half a phone-width card is too narrow for one line, so it takes
-     two at a larger size */
-  .promo-heading-sub {
-    font-size:
-      clamp(
-        11.5px,
-        3.8cqi,
-        14px
-      );
-
-    white-space: normal;
-  }
-
-  .promo-heading-dates {
-    margin-top: 0.8em;
-  }
-
-  .promo-button {
-    min-height: 25px;
-  }
 }
 
 /* =========================================================
@@ -4414,25 +4124,6 @@
 ) {
   .promo-content {
     padding: 6px;
-  }
-
-  .promo-divider {
-    margin:
-      10px 5px;
-  }
-
-  .promo-heading {
-    margin-bottom: 4px;
-
-    font-size: 14px;
-  }
-
-  .promo-button {
-    min-height: 24px;
-
-    padding: 4px;
-
-    font-size: 6px;
   }
 }
 
@@ -4591,22 +4282,6 @@
 /* skips the shared promo-card caps; the column width alone sizes it */
 .event-card {
   max-width: none;
-
-  /* the promo card's glass, a step more opaque (~+0.17 alpha) */
-  background:
-    radial-gradient(
-      120% 82% at 10% -8%,
-      rgba(255, 255, 255, 0.6) 0%,
-      rgba(255, 255, 255, 0.34) 48%,
-      rgba(255, 255, 255, 0) 70%
-    ),
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(239, 247, 253, 0.43) 38%,
-      rgba(218, 234, 246, 0.36) 67%,
-      rgba(255, 255, 255, 0.47) 100%
-    );
 }
 
 @media (
@@ -4729,7 +4404,7 @@
   }
 }
 
-/* stacked: flows just above the programs card (order 5 lands it
+/* stacked: flows just above the Shinny card (order 5 lands it
    after the divider, before .featured-column's 6); the tall top
    margin leaves room for Santa skating along the card's edge */
 @media (
@@ -4782,10 +4457,13 @@
   text-align: center;
 }
 
-/* same script as the title, a size down — reads like the flyer */
 .event-kicker {
   margin: 0;
+}
 
+/* same script as the titles, a size down — reads like the flyer */
+.event-kicker,
+.promo-heading-sub {
   font-family:
     "Pacifico",
     "Brush Script MT",
@@ -4811,6 +4489,12 @@
 
   color: #e31837;
 
+  text-wrap: balance;
+}
+
+/* script lettering shared by both cards' titles */
+.event-title,
+.promo-heading-shinny {
   font-family:
     "Pacifico",
     "Brush Script MT",
@@ -4826,8 +4510,6 @@
   font-weight: 400;
 
   line-height: 1.3;
-
-  text-wrap: balance;
 
   /* thin white outline + soft drop, like the flyer lettering */
   text-shadow:
@@ -5125,7 +4807,7 @@
   }
 }
 
-/* small price strip along the bottom of the card */
+/* small price strip near the bottom of both cards */
 .event-prices {
   display: flex;
   justify-content: space-around;
@@ -5151,6 +4833,10 @@
     );
 
   list-style: none;
+
+  color: #07345c;
+
+  text-align: center;
 
   font-size:
     clamp(
