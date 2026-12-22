@@ -1745,9 +1745,9 @@
 
   width:
     clamp(
-      290px,
-      15.5vw,
-      320px
+      232px,
+      12.5vw,
+      255px
     );
 }
 
@@ -1807,12 +1807,12 @@
   isolation: isolate;
 
   width: 100%;
-  max-width: 320px;
+  max-width: 290px;
 
   overflow: hidden;
 
-  /* Glass pane: much more transparent than the previous white card,
-     so the landing image and color still read through the surface. */
+  /* Glass pane: more transparent than a white card, so the landing
+     image and color still read through the surface. */
   background:
     radial-gradient(
       120% 82% at 10% -8%,
@@ -2299,6 +2299,18 @@
   white-space: nowrap;
 }
 
+.promo-topbar-sep {
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.5
+    );
+
+  font-weight: 300;
+}
+
 /* =========================================================
    PROMO BODY
 ========================================================= */
@@ -2478,6 +2490,100 @@
   }
 }
 
+.promo-program {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.promo-divider {
+  width: 60%;
+  height: 2px;
+
+  margin:
+    clamp(
+      12px,
+      5cqi,
+      16px
+    )
+    auto;
+
+  border-radius: 1px;
+
+  background:
+    rgba(
+      7,
+      52,
+      92,
+      0.28
+    );
+}
+
+.promo-program-alt
+  .promo-button {
+  background: #073b65;
+}
+
+.promo-program-alt
+  .promo-button:focus-visible {
+  outline-color:
+    rgba(
+      7,
+      59,
+      101,
+      0.35
+    );
+}
+
+.promo-program-alt
+  .promo-button-red {
+  background: #d61f3e;
+}
+
+.promo-program-alt
+  .promo-button-red:focus-visible {
+  outline-color:
+    rgba(
+      214,
+      31,
+      62,
+      0.35
+    );
+}
+
+/* Adult Hockey section — compact heading on desktop only. At <=1100px
+   the programs sit side by side and this heading takes the same base
+   size as Learn to Play / Skate (see the WAAHL rules in that query). */
+@media (
+  min-width: 1101px
+) {
+  .promo-program-alt
+    .promo-heading {
+    font-size:
+      clamp(
+        13.5px,
+        6.5cqi,
+        19px
+      );
+
+    line-height: 1.3;
+  }
+
+  .promo-heading-waahl-main {
+    line-height: 1.45;
+  }
+}
+
+.promo-program-alt
+  .promo-button {
+  min-height:
+    clamp(
+      36px,
+      14cqi,
+      46px
+    );
+}
+
 /* =========================================================
    PROMO HEADINGS
 ========================================================= */
@@ -2532,164 +2638,73 @@
   color: #07345c;
 }
 
-/* Holiday Shinny: each line is sized off the card so it holds one line.
-   Both share the Santa card's script lettering (see .event-title and
-   .event-kicker); navy matches the Learn More button (.promo-button-blue). */
-.promo-heading-shinny {
-  /* ride up toward the top bar, past the content padding */
-  margin-top: -0.2em;
-
-  color: #073b65;
-
-  font-style: normal;
-
-  letter-spacing: 0;
-
-  text-transform: none;
-}
-
-.promo-heading-sub {
-  margin-top: 0.45em;
-
+.promo-heading-red {
   color: #e31837;
-
-  font-style: normal;
-
-  letter-spacing: 0;
-
-  text-transform: none;
-
-  white-space: nowrap;
 }
 
-/* =========================================================
-   PROMO SCHEDULE — HOLIDAY SHINNY TIMES
-   Type scales with the card so the longest row
-   ("U10 Squirts … 11:00am–Noon") always holds one line.
-========================================================= */
-
-.promo-schedule {
-  width: 100%;
-
-  border-collapse: collapse;
-
-  color: #07345c;
-
-  text-align: center;
-
-  font-size:
-    clamp(
-      9px,
-      3cqi,
-      13.5px
-    );
-
-  font-weight: 700;
-
-  line-height: 1.2;
-
-  white-space: nowrap;
+.promo-heading-waahl {
+  color: #d60036;
 }
 
-.promo-schedule th,
-.promo-schedule td {
-  padding: 0.4em 0;
-
-  font-weight: inherit;
+/* "Wings Arena" sits a step smaller than "Adult Hockey League" */
+.promo-heading-waahl-lead {
+  font-size: 0.85em;
 }
 
-.promo-schedule thead th {
-  font-size: 0.95em;
-  font-weight: 800;
-
-  text-transform: uppercase;
+/* The compact WAAHL heading reads lighter than the Learn to Play /
+   Skate heading at the same font-weight (the face has no heavier
+   cut), so thicken the strokes slightly to match. */
+.promo-heading-waahl-main {
+  -webkit-text-stroke: 0.035em currentColor;
 }
 
-.promo-schedule tbody tr {
-  border-top:
-    1px dashed
+.promo-heading-ice {
+  color: #a5e3ff;
+
+  /* relative to the heading, so it scales with every breakpoint */
+  font-size: 0.72em;
+
+  margin-top: 0.55em;
+}
+
+/* faint rule above Winter Season, ~40% of the text's width */
+.promo-heading-ice::before {
+  content: "";
+
+  display: block;
+
+  width: 40%;
+  height: 1.5px;
+
+  margin:
+    0
+    auto
+    0.5em;
+
+  border-radius: 1px;
+
+  background:
     rgba(
       7,
       52,
       92,
-      0.22
+      0.3
     );
 }
 
-.promo-schedule tbody th {
+/* matches the Learn to Skate button (.promo-button-blue) */
+.promo-heading-skate {
+  color: #073b65;
+}
+
+.promo-heading-amp {
+  margin:
+    0.05em 0;
+
   color: #e31837;
 
-  text-align: left;
-
-  font-size: 0.93em;
-  font-weight: 800;
-}
-
-.promo-schedule tbody th span {
-  display: block;
-
-  margin-top: 0.35em;
-
-  color: #07345c;
-
-  font-size: 0.9em;
-  font-weight: 600;
-}
-
-/* desktop rail (and the smallest phones): too narrow for a name column,
-   so each group's name sits on its own line above its three times */
-@container promo (
-  max-width: 329.98px
-) {
-  .promo-schedule {
-    display: block;
-
-    font-size:
-      clamp(
-        9px,
-        3.7cqi,
-        12px
-      );
-  }
-
-  .promo-schedule thead,
-  .promo-schedule tbody {
-    display: block;
-  }
-
-  .promo-schedule tr {
-    display: grid;
-    grid-template-columns:
-      repeat(
-        3,
-        minmax(
-          0,
-          1fr
-        )
-      );
-  }
-
-  .promo-schedule thead td {
-    display: none;
-  }
-
-  .promo-schedule tbody th {
-    grid-column: 1 / -1;
-
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.5em;
-
-    padding-bottom: 0;
-
-    font-size: 1em;
-  }
-
-  /* ages sit beside the name here, not under it */
-  .promo-schedule tbody th span {
-    margin-top: 0;
-  }
+  font-size: 0.6em;
+  font-weight: 700;
 }
 
 /* =========================================================
@@ -2699,20 +2714,13 @@
 .promo-button {
   width: 80%;
 
-  margin:
-    clamp(
-      9px,
-      3.6cqi,
-      12px
-    )
-    auto
-    0;
+  margin: 0 auto;
 
   min-height:
     clamp(
-      36px,
-      14cqi,
-      46px
+      31px,
+      12.5cqi,
+      38px
     );
 
   display: flex;
@@ -2803,6 +2811,16 @@
       160ms ease,
     filter
       160ms ease;
+}
+
+.promo-button
+  + .promo-button {
+  margin-top:
+    clamp(
+      8px,
+      4cqi,
+      10px
+    );
 }
 
 .promo-button:hover {
@@ -3002,7 +3020,7 @@
   }
 
   .featured-column {
-    width: 320px;
+    width: 255px;
   }
 
   /* newsletter button lines up over the card, and the store
@@ -3069,7 +3087,7 @@
 
   /* bigger featured card — content scales with it via cqi units */
   .featured-column {
-    width: 380px;
+    width: 310px;
 
     /* pushed down + 150px further right than the base rail inset
        (store button rides along, anchored to .featured-column) */
@@ -3095,7 +3113,7 @@
   }
 
   .promo-card {
-    max-width: 380px;
+    max-width: 330px;
   }
 
   /* store button sits 60px higher above the card here */
@@ -3298,7 +3316,7 @@
 
     right: 48px;
 
-    width: 290px;
+    width: 232px;
   }
 }
 
@@ -3332,8 +3350,7 @@
       );
   }
 
-  /* card tracks the newsletter button, pulled outward so it keeps
-     clear of the centred column at the low end of this range */
+  /* card tracks the newsletter button */
   .featured-column {
     right:
       calc(
@@ -3342,7 +3359,7 @@
           11.5vw,
           170px
         )
-        - 57px
+        - 25px
       );
   }
 }
@@ -3389,7 +3406,7 @@
         + 15px
       );
 
-    width: 262px;
+    width: 212px;
   }
 }
 
@@ -3798,6 +3815,174 @@
         12px
       );
   }
+
+  .promo-content {
+    flex-direction: row;
+    align-items: stretch;
+
+    padding:
+      clamp(
+        6px,
+        2cqi,
+        13px
+      );
+  }
+
+  .promo-program {
+    flex: 1 1 0;
+
+    min-width: 0;
+
+    justify-content: center;
+  }
+
+  .promo-divider {
+    width:
+      clamp(
+        1.5px,
+        0.308cqi,
+        2px
+      );
+
+    height: auto;
+
+    align-self: stretch;
+
+    margin:
+      16px
+      clamp(
+        4px,
+        1.231cqi,
+        8px
+      );
+  }
+
+  .promo-heading {
+    margin-bottom:
+      clamp(
+        4px,
+        1.231cqi,
+        8px
+      );
+
+    font-size:
+      clamp(
+        13px,
+        3.692cqi,
+        24px
+      );
+
+    line-height: 1.28;
+
+    letter-spacing:
+      -0.1px;
+  }
+
+  /* WAAHL heading, side-by-side layout: same base size as the Learn to
+     Play / Skate heading, with each line scaled to fit its half of the
+     card on one line. */
+  .promo-program-alt .promo-heading {
+    /* shifted up visually only, so the Registration button stays put */
+    position: relative;
+    top: -0.6em;
+
+    line-height: 1.7;
+  }
+
+  .promo-heading-waahl-lead {
+    font-size:
+      min(
+        0.78em,
+        3cqi
+      );
+  }
+
+  .promo-heading-waahl-main {
+    /* the cqi cap keeps it inside its column on narrow phones */
+    font-size:
+      min(
+        0.86em,
+        3.3cqi
+      );
+
+    /* pull it up toward "Wings Arena" (the 1.7 line-height leaves a
+       big gap between those two lines) */
+    margin-top: -0.3em;
+
+    white-space: nowrap;
+  }
+
+  .promo-heading-ice {
+    margin-top: 0.4em;
+
+    font-size: 0.8em;
+
+    /* nudge the text toward the button (visual only; layout unchanged) */
+    position: relative;
+    top: 0.18em;
+  }
+
+  /* ...but keep the divider above it where it was */
+  .promo-heading-ice::before {
+    position: relative;
+    top: -0.18em;
+  }
+
+  .promo-button {
+    width: 85%;
+
+    margin: 0 auto;
+
+    min-height:
+      clamp(
+        26px,
+        6.462cqi,
+        42px
+      );
+
+    padding:
+      clamp(
+        3px,
+        1.231cqi,
+        8px
+      )
+      clamp(
+        4px,
+        1.846cqi,
+        12px
+      );
+
+    border-radius:
+      clamp(
+        3px,
+        0.769cqi,
+        5px
+      );
+
+    font-size:
+      clamp(
+        6px,
+        1.538cqi,
+        10px
+      );
+
+    letter-spacing:
+      clamp(
+        0.3px,
+        0.123cqi,
+        0.8px
+      );
+  }
+
+  .promo-button
+    + .promo-button {
+    margin-top:
+      clamp(
+        4px,
+        1.231cqi,
+        8px
+      );
+  }
 }
 
 /* =========================================================
@@ -3825,7 +4010,7 @@
   }
 
   .promo-card {
-    max-width: 520px;
+    max-width: 430px;
   }
 
   .promo-topbar {
@@ -3844,23 +4029,45 @@
     padding: 8px;
   }
 
+  .promo-divider {
+    margin: 12px 6px;
+  }
+
   .promo-heading {
-    margin-bottom: 8px;
+    margin-bottom: 3px;
+
+    font-size: 15px;
+
+    line-height: 1.12;
+  }
+
+  /* more room under the Learn to Play / Skate title only —
+     applies wherever the card is horizontal + centered */
+  .promo-program:first-child .promo-heading {
+    margin-bottom: 11px;
+  }
+
+  /* taller Learn to Play / Learn to Skate buttons */
+  .promo-program:first-child .promo-button {
+    min-height: 28px;
+  }
+
+  .promo-program-alt .promo-button {
+    min-height: 34px;
   }
 
   .promo-button {
-    width: 60%;
+    min-height: 21px;
 
-    min-height: 44px;
+    padding:
+      4px 8px;
 
-    padding: 4px 8px;
+    font-size: 8px;
+  }
 
-    font-size:
-      clamp(
-        9px,
-        3cqi,
-        11px
-      );
+  .promo-button
+    + .promo-button {
+    margin-top: 5px;
   }
 }
 
@@ -4113,6 +4320,51 @@
         315px
       );
   }
+
+  .promo-heading {
+    font-size: 15px;
+
+    line-height: 1.32;
+  }
+
+  /* WAAHL lines match Learn to Play / Skate exactly on mobile: same
+     size, no stroke, and free to wrap to fit the half-width column */
+  .promo-heading-waahl-lead,
+  .promo-heading-waahl-main {
+    font-size: 1em;
+
+    -webkit-text-stroke: 0;
+
+    white-space: normal;
+  }
+
+  /* "Adult Hockey League" wraps here: tighter lines pull "League" up
+     under "Adult Hockey". The margins add back the half-leading the
+     tighter lines drop, so the gaps above and below it stay put. */
+  .promo-heading-waahl-main {
+    margin-top: -0.075em;
+    margin-bottom: 0.225em;
+
+    line-height: 1.25;
+  }
+
+  /* "Wings Arena" a step under "Adult Hockey League", as on desktop */
+  .promo-heading-waahl-lead {
+    font-size: 0.85em;
+  }
+
+  /* whole heading 5px lower (visual only; the button stays put) */
+  .promo-program-alt .promo-heading {
+    top: calc(-0.6em + 5px);
+  }
+
+  .promo-heading-ice {
+    font-size: 0.72em;
+  }
+
+  .promo-button {
+    min-height: 25px;
+  }
 }
 
 /* =========================================================
@@ -4124,6 +4376,25 @@
 ) {
   .promo-content {
     padding: 6px;
+  }
+
+  .promo-divider {
+    margin:
+      10px 5px;
+  }
+
+  .promo-heading {
+    margin-bottom: 4px;
+
+    font-size: 14px;
+  }
+
+  .promo-button {
+    min-height: 24px;
+
+    padding: 4px;
+
+    font-size: 6px;
   }
 }
 
@@ -4270,7 +4541,7 @@
       - 25px
     );
 
-  /* same width as the promo card at every desktop breakpoint */
+  /* ~25% wider than the promo card at every breakpoint */
   width:
     clamp(
       290px,
@@ -4279,7 +4550,8 @@
     );
 }
 
-/* skips the shared promo-card caps; the column width alone sizes it */
+/* the shared promo-card caps (290px / 330px) would clamp the wider
+   card; the column width alone sizes it */
 .event-card {
   max-width: none;
 }
@@ -4347,8 +4619,8 @@
 ) and (
   max-width: 1650px
 ) {
-  /* pulled outward so the card keeps clear of the centred column at
-     the low end of this range */
+  /* 32px further out than the mirror, so the wider card keeps
+     clear of the centred column at the low end of this range */
   .event-column {
     left:
       calc(
@@ -4404,7 +4676,7 @@
   }
 }
 
-/* stacked: flows just above the Shinny card (order 5 lands it
+/* stacked: flows just above the programs card (order 5 lands it
    after the divider, before .featured-column's 6); the tall top
    margin leaves room for Santa skating along the card's edge */
 @media (
@@ -4457,13 +4729,10 @@
   text-align: center;
 }
 
+/* same script as the title, a size down — reads like the flyer */
 .event-kicker {
   margin: 0;
-}
 
-/* same script as the titles, a size down — reads like the flyer */
-.event-kicker,
-.promo-heading-sub {
   font-family:
     "Pacifico",
     "Brush Script MT",
@@ -4489,12 +4758,6 @@
 
   color: #e31837;
 
-  text-wrap: balance;
-}
-
-/* script lettering shared by both cards' titles */
-.event-title,
-.promo-heading-shinny {
   font-family:
     "Pacifico",
     "Brush Script MT",
@@ -4510,6 +4773,8 @@
   font-weight: 400;
 
   line-height: 1.3;
+
+  text-wrap: balance;
 
   /* thin white outline + soft drop, like the flyer lettering */
   text-shadow:
@@ -4807,7 +5072,7 @@
   }
 }
 
-/* small price strip near the bottom of both cards */
+/* small price strip along the bottom of the card */
 .event-prices {
   display: flex;
   justify-content: space-around;
@@ -4833,10 +5098,6 @@
     );
 
   list-style: none;
-
-  color: #07345c;
-
-  text-align: center;
 
   font-size:
     clamp(
