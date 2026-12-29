@@ -811,34 +811,6 @@
       12.75vw,
       265px
     );
-
-  animation:
-    main-logo-grow-in
-      850ms
-      cubic-bezier(
-        0.22,
-        1,
-        0.36,
-        1
-      )
-      120ms
-      backwards;
-}
-
-@keyframes main-logo-grow-in {
-  from {
-    opacity: 0;
-
-    transform:
-      scale(0.55);
-  }
-
-  to {
-    opacity: 1;
-
-    transform:
-      scale(1);
-  }
 }
 
 .main-logo {
@@ -868,32 +840,819 @@
     );
 }
 
-/* Santa hat perched on the logo's top-left ring. Sized and placed in % of
-   the (square) logo wrap so it tracks every breakpoint's logo size. */
-.santa-hat {
-  position: absolute;
-  z-index: 1;
-  top: -12%;
-  left: 6.5%;
+/* =========================================================
+   NEW YEAR'S EVE — THE LOGO IS THE BALL
+   On load the ball (.nye-ball) drops down its pole and lands
+   at --nye-land, which cues everything else: the flare and
+   ring around the ball, and the fireworks further down.
+   Keyframes hold plain values only (WebKit drops var() there);
+   the shared timing lives in animation-delay instead.
+========================================================= */
 
-  width: 44%;
-  height: auto;
+/* = the drop's delay + duration on .nye-ball below */
+.wings-landing {
+  --nye-land: 2.75s;
+}
+
+/* runs from the ball's centre up past the top of the section,
+   which clips it; stays put while the ball slides down it */
+.nye-pole {
+  position: absolute;
+  z-index: 0;
+  bottom: 50%;
+  left: 50%;
+
+  width:
+    clamp(
+      4px,
+      2.4%,
+      7px
+    );
+  height: 100vh;
+
+  border-radius: 3px 3px 0 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      #66748a 0%,
+      #e3e9f1 38%,
+      #ffffff 50%,
+      #a7b3c4 68%,
+      #4f5c72 100%
+    );
+
+  box-shadow:
+    0 0 6px
+      rgba(
+        0,
+        8,
+        20,
+        0.35
+      );
+
+  opacity: 0.9;
 
   transform:
-    rotate(-3deg);
+    translateX(-50%);
 
   pointer-events: none;
+}
 
-  filter:
-    drop-shadow(
-      0 3px 5px
-        rgba(
-          0,
-          8,
-          20,
-          0.35
-        )
+.nye-ball {
+  position: relative;
+  z-index: 1;
+
+  /* keeps the glow pseudo-elements behind the logo but above
+     the pole, before and after the drop */
+  isolation: isolate;
+
+  /* facet spacing below is in cqi, so it scales with the logo */
+  container-type: inline-size;
+
+  width: 100%;
+
+  animation:
+    nye-ball-drop
+      2.6s
+      cubic-bezier(
+        0.25,
+        0.46,
+        0.45,
+        0.94
+      )
+      0.15s
+      backwards;
+}
+
+/* from far enough above that it starts out of view */
+@keyframes nye-ball-drop {
+  from {
+    transform:
+      translateY(-300%);
+  }
+}
+
+/* The halo, landing ring and crystal facets all sit on the
+   logo's round badge: in the artwork it's 76.4% of the image's
+   width, centred at 49.7% / 50.8%. */
+.nye-ball::before,
+.nye-ball::after,
+.nye-ball-facets {
+  content: "";
+
+  position: absolute;
+  top: 11%;
+  left: 11.5%;
+
+  width: 76.4%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+/* warm glow: bright while it drops, flares as it lands, then
+   settles to a soft halo that stays */
+.nye-ball::before {
+  z-index: -1;
+
+  box-shadow:
+    0 0 34px 10px
+      rgba(
+        255,
+        206,
+        102,
+        0.55
+      ),
+    0 0 80px 24px
+      rgba(
+        255,
+        190,
+        80,
+        0.25
+      );
+
+  opacity: 0.55;
+
+  animation:
+    nye-halo-flare
+      1.6s
+      ease-out
+      both;
+  animation-delay: var(--nye-land);
+}
+
+@keyframes nye-halo-flare {
+  0% {
+    opacity: 0.9;
+
+    transform: scale(1);
+  }
+
+  18% {
+    opacity: 1;
+
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 0.55;
+
+    transform: scale(1);
+  }
+}
+
+/* one ring of light pushed out from the ball as it lands */
+.nye-ball::after {
+  z-index: -1;
+
+  border:
+    2px solid
+    rgba(
+      255,
+      236,
+      190,
+      0.9
     );
+
+  box-shadow:
+    0 0 16px
+      rgba(
+        255,
+        214,
+        120,
+        0.8
+      );
+
+  opacity: 0;
+
+  animation:
+    nye-ball-ring
+      1.2s
+      cubic-bezier(
+        0.2,
+        0.7,
+        0.3,
+        1
+      )
+      both;
+  animation-delay: var(--nye-land);
+}
+
+@keyframes nye-ball-ring {
+  0% {
+    opacity: 0;
+
+    transform: scale(1);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform: scale(1.9);
+  }
+}
+
+/* Crystal facets (three crossing line grids), a sphere's light
+   and shade, and a glint sweeping across — only while the ball
+   drops; they fade off after it lands, leaving the clean logo. */
+.nye-ball-facets {
+  z-index: 1;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 34% 28%,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0) 36%
+    ),
+    radial-gradient(
+      circle,
+      rgba(10, 30, 60, 0) 60%,
+      rgba(10, 30, 60, 0.3) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 150, 195, 0.4) 0 0.45cqi,
+      rgba(120, 150, 195, 0) 0.45cqi 6cqi
+    ),
+    repeating-linear-gradient(
+      60deg,
+      rgba(120, 150, 195, 0.4) 0 0.45cqi,
+      rgba(120, 150, 195, 0) 0.45cqi 6cqi
+    ),
+    repeating-linear-gradient(
+      120deg,
+      rgba(120, 150, 195, 0.4) 0 0.45cqi,
+      rgba(120, 150, 195, 0) 0.45cqi 6cqi
+    );
+
+  opacity: 0;
+
+  animation:
+    nye-facets-fade
+      1.4s
+      ease-out
+      backwards;
+  animation-delay:
+    calc(
+      var(--nye-land) + 0.5s
+    );
+}
+
+@keyframes nye-facets-fade {
+  from {
+    opacity: 1;
+  }
+}
+
+.nye-ball-facets::after {
+  content: "";
+
+  position: absolute;
+  inset: -25%;
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 42%,
+      rgba(255, 255, 255, 0.85) 50%,
+      rgba(255, 255, 255, 0) 58%
+    );
+
+  transform:
+    translateX(-70%);
+
+  animation:
+    nye-ball-glint
+      0.9s
+      ease-in-out
+      0.5s
+      3
+      both;
+}
+
+@keyframes nye-ball-glint {
+  from {
+    transform:
+      translateX(-70%);
+  }
+
+  to {
+    transform:
+      translateX(70%);
+  }
+}
+
+/* =========================================================
+   NEW YEAR'S EVE — FIREWORKS
+   Eight shells burst over the hero as the ball lands, behind
+   all the content. Each shell's --burst-at counts from
+   --nye-land; its spot, colour and --size are set per layout
+   further down. A shell: a rocket rising to the spot, a flash,
+   then sparks flying out (the markup sets each ray's angle)
+   while the whole burst sinks under gravity.
+========================================================= */
+
+.nye-fireworks {
+  --nye-scale: 1;
+
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.nye-shell {
+  position: absolute;
+
+  width: 0;
+  height: 0;
+
+  transform:
+    scale(
+      calc(
+        var(--size, 1) * var(--nye-scale)
+      )
+    );
+}
+
+.nye-rocket {
+  position: absolute;
+  top: 0;
+  left: -1px;
+
+  width: 2px;
+  height: 30px;
+
+  border-radius: 1px;
+
+  background:
+    linear-gradient(
+      currentColor,
+      rgba(255, 255, 255, 0)
+    );
+
+  opacity: 0;
+
+  animation:
+    nye-rocket-rise
+      0.6s
+      cubic-bezier(
+        0.3,
+        0.6,
+        0.45,
+        1
+      )
+      both;
+  animation-delay:
+    calc(
+      var(--burst-at) - 0.6s
+    );
+}
+
+@keyframes nye-rocket-rise {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(240px);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(0);
+  }
+}
+
+.nye-flash {
+  position: absolute;
+  top: -28px;
+  left: -28px;
+
+  width: 56px;
+  height: 56px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #ffffff 0%,
+      currentColor 30%,
+      rgba(255, 255, 255, 0) 70%
+    );
+
+  opacity: 0;
+
+  animation:
+    nye-flash
+      0.7s
+      ease-out
+      both;
+  animation-delay: var(--burst-at);
+}
+
+@keyframes nye-flash {
+  0% {
+    opacity: 0;
+
+    transform: scale(0.3);
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform: scale(1.5);
+  }
+}
+
+.nye-burst {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  animation:
+    nye-burst-fall
+      1.7s
+      cubic-bezier(
+        0.55,
+        0,
+        1,
+        0.45
+      )
+      both;
+  animation-delay: var(--burst-at);
+}
+
+@keyframes nye-burst-fall {
+  from {
+    transform:
+      translateY(0);
+  }
+
+  to {
+    transform:
+      translateY(26px);
+  }
+}
+
+.nye-ray {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* a few sparks in each shell glitter white-gold */
+.nye-ray:nth-child(4n + 1) {
+  color: #fff6dc;
+}
+
+/* the spark: flies "up" its ray, then flickers out */
+.nye-ray i {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  box-shadow:
+    0 0 6px 1px
+      currentColor;
+
+  opacity: 0;
+
+  animation:
+    nye-spark
+      1.7s
+      cubic-bezier(
+        0.12,
+        0.8,
+        0.3,
+        1
+      )
+      both;
+  animation-delay: var(--burst-at);
+}
+
+/* every other spark falls short, so the burst isn't a perfect ring */
+.nye-ray:nth-child(even) i {
+  animation-name: nye-spark-short;
+}
+
+/* its trail, back toward the centre */
+.nye-ray i::before {
+  content: "";
+
+  position: absolute;
+  top: 100%;
+  left: 1px;
+
+  width: 2px;
+  height: 16px;
+
+  border-radius: 1px;
+
+  background:
+    linear-gradient(
+      currentColor,
+      rgba(255, 255, 255, 0)
+    );
+
+  opacity: 0.8;
+}
+
+@keyframes nye-spark {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(0)
+      scale(1.15);
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  62% {
+    opacity: 1;
+  }
+
+  74% {
+    opacity: 0.35;
+  }
+
+  84% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(-90px)
+      scale(0.4);
+  }
+}
+
+@keyframes nye-spark-short {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(0)
+      scale(1.15);
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  62% {
+    opacity: 1;
+  }
+
+  74% {
+    opacity: 0.35;
+  }
+
+  84% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(-66px)
+      scale(0.4);
+  }
+}
+
+/* desktop: spread across the sky either side of the ball and
+   above it, clear of the logo and the programs card. The first
+   shell bursts right as the ball lands, so it has no rocket. */
+.nye-shell:nth-child(1) {
+  --burst-at: var(--nye-land);
+  --size: 1.3;
+
+  top: 17%;
+  left: 32%;
+
+  color: #ffd56b;
+}
+
+.nye-shell:nth-child(1) .nye-rocket {
+  display: none;
+}
+
+.nye-shell:nth-child(2) {
+  --burst-at: calc(var(--nye-land) + 0.2s);
+  --size: 1.2;
+
+  top: 15%;
+  left: 68%;
+
+  color: #ff4a5d;
+}
+
+.nye-shell:nth-child(3) {
+  --burst-at: calc(var(--nye-land) + 0.45s);
+
+  top: 10%;
+  left: 14%;
+
+  color: #9fe2ff;
+}
+
+.nye-shell:nth-child(4) {
+  --burst-at: calc(var(--nye-land) + 0.75s);
+
+  top: 9%;
+  left: 86%;
+
+  color: #ffffff;
+}
+
+.nye-shell:nth-child(5) {
+  --burst-at: calc(var(--nye-land) + 1.05s);
+  --size: 0.95;
+
+  top: 5%;
+  left: 50%;
+
+  color: #ffd56b;
+}
+
+.nye-shell:nth-child(6) {
+  --burst-at: calc(var(--nye-land) + 1.3s);
+
+  top: 36%;
+  left: 24%;
+
+  color: #ff4a5d;
+}
+
+.nye-shell:nth-child(7) {
+  --burst-at: calc(var(--nye-land) + 1.6s);
+
+  top: 30%;
+  left: 75%;
+
+  color: #9fe2ff;
+}
+
+.nye-shell:nth-child(8) {
+  --burst-at: calc(var(--nye-land) + 1.9s);
+  --size: 1.2;
+
+  top: 54%;
+  left: 18%;
+
+  color: #ffd56b;
+}
+
+/* stacked (tablet + mobile): the logo sits at the top of a much
+   taller section, so the shells pin to px from the top, mostly
+   either side of it */
+@media (
+  max-width: 1100px
+) {
+  .nye-fireworks {
+    --nye-scale: 0.85;
+  }
+
+  .nye-shell:nth-child(1) {
+    top: 90px;
+    left: 22%;
+  }
+
+  .nye-shell:nth-child(2) {
+    top: 80px;
+    left: 78%;
+  }
+
+  .nye-shell:nth-child(3) {
+    top: 200px;
+    left: 9%;
+  }
+
+  .nye-shell:nth-child(4) {
+    top: 190px;
+    left: 91%;
+  }
+
+  .nye-shell:nth-child(5) {
+    top: 30px;
+    left: 14%;
+  }
+
+  .nye-shell:nth-child(6) {
+    top: 24px;
+    left: 86%;
+  }
+
+  .nye-shell:nth-child(7) {
+    top: 250px;
+    left: 30%;
+  }
+
+  .nye-shell:nth-child(8) {
+    top: 245px;
+    left: 70%;
+  }
+}
+
+/* phones have little sky beside the logo: six shells, the last
+   one repeating the spot above it once the earlier one is out */
+@media (
+  max-width: 767px
+) {
+  .nye-fireworks {
+    --nye-scale: 0.7;
+  }
+
+  .nye-shell:nth-child(1) {
+    top: 130px;
+    left: 15%;
+  }
+
+  .nye-shell:nth-child(2) {
+    top: 115px;
+    left: 85%;
+  }
+
+  .nye-shell:nth-child(3) {
+    top: 26px;
+    left: 50%;
+  }
+
+  .nye-shell:nth-child(4) {
+    top: 220px;
+    left: 12%;
+  }
+
+  .nye-shell:nth-child(5) {
+    top: 210px;
+    left: 88%;
+  }
+
+  .nye-shell:nth-child(6),
+  .nye-shell:nth-child(7) {
+    display: none;
+  }
+
+  .nye-shell:nth-child(8) {
+    top: 26px;
+    left: 50%;
+  }
+}
+
+/* reduced motion: the logo sits still with its halo, no show */
+@media (
+  prefers-reduced-motion: reduce
+) {
+  .nye-ball,
+  .nye-ball::before,
+  .nye-ball::after,
+  .nye-ball-facets,
+  .nye-ball-facets::after {
+    animation: none;
+  }
+
+  .nye-fireworks {
+    display: none;
+  }
 }
 
 .main-logo-fallback {
@@ -4549,7 +5308,6 @@
   .store-button,
   .newsletter-button,
   .store-wing-feathers,
-  .main-logo-wrap,
   .main-tagline,
   .ice-rentals-button,
   .schedule-button,
