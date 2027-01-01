@@ -399,56 +399,6 @@ function PromotionalCard() {
   );
 }
 
-// New Year's Eve fireworks, set off as the ball (the logo) lands. Timing,
-// placement and motion are all CSS (see "NEW YEAR'S EVE" in App.css), so
-// the show replays on every refresh; the markup only fans each shell's
-// sparks around the circle.
-const FIREWORK_SHELLS = Array.from(
-  { length: 8 },
-  (_, index) => index,
-);
-
-const FIREWORK_SPARK_ANGLES = Array.from(
-  { length: 16 },
-  (_, index) => index * 22.5,
-);
-
-function Fireworks() {
-  return (
-    <div
-      className="nye-fireworks"
-      aria-hidden="true"
-    >
-      {FIREWORK_SHELLS.map((shell) => (
-        <div
-          key={shell}
-          className="nye-shell"
-        >
-          <span className="nye-rocket" />
-
-          <span className="nye-flash" />
-
-          <div className="nye-burst">
-            {FIREWORK_SPARK_ANGLES.map(
-              (angle) => (
-                <span
-                  key={angle}
-                  className="nye-ray"
-                  style={{
-                    transform: `rotate(${angle}deg)`,
-                  }}
-                >
-                  <i />
-                </span>
-              ),
-            )}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function App() {
   const [
     activeBackground,
@@ -524,8 +474,6 @@ function App() {
           }
         />
 
-        <Fireworks />
-
         <div className="landing-layout">
           <div className="top-actions">
             <div className="top-action-left">
@@ -539,35 +487,23 @@ function App() {
 
           <div className="center-content">
             <div className="main-logo-wrap">
-              <span
-                className="nye-pole"
-                aria-hidden="true"
+              <AssetImage
+                src="assets/wings-logo.png"
+                webpSrc="assets/wings-logo.webp"
+                alt="Wings Arena"
+                className="main-logo"
+                fetchPriority="high"
+                decoding="async"
+                fallback={
+                  <div className="main-logo-fallback">
+                    <span>WINGS</span>
+
+                    <strong>W</strong>
+
+                    <span>ARENA</span>
+                  </div>
+                }
               />
-
-              <div className="nye-ball">
-                <AssetImage
-                  src="assets/wings-logo.png"
-                  webpSrc="assets/wings-logo.webp"
-                  alt="Wings Arena"
-                  className="main-logo"
-                  fetchPriority="high"
-                  decoding="async"
-                  fallback={
-                    <div className="main-logo-fallback">
-                      <span>WINGS</span>
-
-                      <strong>W</strong>
-
-                      <span>ARENA</span>
-                    </div>
-                  }
-                />
-
-                <span
-                  className="nye-ball-facets"
-                  aria-hidden="true"
-                />
-              </div>
             </div>
 
             <h1 className="main-tagline">
